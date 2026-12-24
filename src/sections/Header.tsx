@@ -229,12 +229,12 @@ export default function Header() {
         >
           <div className="grid grid-cols-4 gap-6">
             {productColumns.map((column, i) => (
-              <div key={i} className="flex flex-col gap-4">
+              <div key={i} className="flex h-52 flex-col gap-4">
                 {column.map((product) => (
                   <a
                     key={product.title}
                     href={product.href}
-                    className="group flex h-24 items-start gap-3 rounded-[8px] p-3 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                    className="group flex items-start gap-3 rounded-[8px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
                   >
                     <span
                       aria-hidden="true"
