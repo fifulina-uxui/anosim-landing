@@ -6,6 +6,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/v1" element={<Home />} />
       <Route path="/v2" element={<HomeV2 />} />
     </Routes>
   )

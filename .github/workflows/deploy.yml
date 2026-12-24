@@ -31,7 +31,8 @@ jobs:
       # /anosim-landing/v2 отдаёт SPA, остальные неизвестные пути — через 404.html
       - name: Add SPA routes for Pages
         run: |
-          mkdir -p dist/v2
+          mkdir -p dist/v1 dist/v2
+          cp dist/index.html dist/v1/index.html
           cp dist/index.html dist/v2/index.html
           cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v5
