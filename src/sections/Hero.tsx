@@ -50,8 +50,8 @@ function Notification({
         <div className="glass-plate flex items-start gap-3 rounded-2xl p-4">
           <img src={icon} alt="" className="h-6 w-6 shrink-0" aria-hidden="true" />
           <div className="flex flex-col gap-1 text-left">
-            <span className="text-sm font-semibold leading-[18.9px] text-text-main">{name}</span>
-            <span className="text-xs leading-[16.2px] text-text-main">{text}</span>
+            <span className="text-sm font-semibold leading-[18.9px] text-text-secondary">{name}</span>
+            <span className="text-xs leading-[16.2px] text-text-secondary">{text}</span>
           </div>
         </div>
       </Float>
