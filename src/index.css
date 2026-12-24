@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── DS semantic tokens (Anosim Design System) ── */
+    --text-main: #0D1318;        /* slate-900 */
+    --text-secondary: #334D61;   /* slate-700 */
+    --text-tertiary: #CCD2D7;    /* slate-300 */
+    --card-bg: #FFFFFF;
+    --card-border: #CCD2D7;      /* slate-300 */
+    --tag-bg: #FFFFFF;
+    --tag-border: #CCD2D7;       /* slate-300 */
+    --global-bg: #F5F5F5;        /* slate-100 */
+    --button-enable-bg: #1F78BD; /* brand-500 */
+    --brand-base-line: #A5C9E5;  /* brand-200 */
+
+    --background: 0 0% 96.1%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes why-image-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes why-image-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes why-image-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-why-image,
+  .animate-why-image-top,
+  .animate-why-image-out {
+    animation: none;
+  }
+}
+
+.animate-why-image {
+  animation: why-image-in 450ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+.animate-why-image-top {
+  animation: why-image-in-top 450ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+.animate-why-image-out {
+  animation: why-image-out 250ms cubic-bezier(0.4, 0, 0.8, 0.2) forwards;
+}
+/* ── Spring-easing аккордеона «What do you need today?» (копия анимации Klarna «Explore our offering») ── */
+:root {
+  /* Критически затухающая пружина (k≈0.013/мс, ~620 мс) — как на klarna.com */
+  --ease-klarna: cubic-bezier(0.3, 1, 0.3, 1); /* fallback */
+  --ease-reveal: cubic-bezier(0.3, 1, 0.3, 1); /* fallback, без перелёта */
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-klarna: linear(
+      0, 0.096, 0.279, 0.462, 0.615, 0.733, 0.818, 0.878,
+      0.919, 0.947, 0.966, 0.978, 0.986, 0.991, 0.994, 0.996, 1
+    );
+    /* Плавное замедление без перелёта для появления блоков */
+    --ease-reveal: linear(
+      0, 0.096, 0.279, 0.462, 0.615, 0.733, 0.818, 0.878,
+      0.919, 0.947, 0.966, 0.978, 0.986, 0.991, 0.994, 0.996, 1
+    );
+  }
+}
+
+/* ── Стеклянные плашки hero — копия Figma Glass (Light -45° 80%, Refraction 80, Depth 20, Dispersion 50, Frost 4) ── */
+@layer components {
+  .glass-plate {
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    /* Frost: 4 — лёгкое размытие фона, как в Figma */
+    backdrop-filter: blur(4px) saturate(1.6);
+    -webkit-backdrop-filter: blur(4px) saturate(1.6);
+    /* Depth 20 + кромка линзы: внутреннее кольцо и затемнение нижней грани */
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 1px 1px rgba(255, 255, 255, 0.3),
+      inset -1px 0 1px rgba(255, 255, 255, 0.06),
+      inset 0 -1px 3px rgba(13, 19, 24, 0.05);
+  }
+  /* Обводка 1px: linear-gradient(135deg, #D7EAF9 → #5A72C7), opacity 0.5 — как в Figma */
+  .glass-plate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(215, 234, 249, 0.5),
+      rgba(90, 114, 199, 0.5)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  /* Блик не должен перекрывать содержимое плашки */
+  .glass-plate > * {
+    position: relative;
+    z-index: 1;
+  }
+  /* Light -45° 80% — диагональный блик сверху-слева */
+  .glass-plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.14),
+      rgba(255, 255, 255, 0.02) 30%,
+      rgba(255, 255, 255, 0) 45%
+    );
+    pointer-events: none;
+  }
+}
+
+/* ── Тонкий скроллбар как в Figma (Scroll: 4px, #CCD2D7, radius 9999) ── */
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ── Появление дропдауна Products в хедере ── */
+@keyframes products-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.products-dropdown {
+  animation: products-dropdown-in 200ms ease-out;
+}
+
+/* ---------- Hero: лёгкое движение ---------- */
+
+/* Еле заметный дрейф (круги, карточки, иконки).
+ * Анимируется CSS-свойство translate — оно складывается с transform,
+ * поэтому не конфликтует с позиционированием Tailwind. */
+@keyframes hero-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: var(--dx, 8px) var(--dy, -10px);
+  }
+}
+
+.hero-drift {
+  animation: hero-drift var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+  will-change: translate;
+}
+
+/* Параллакс за курсором: JS выставляет --tx/--ty/--sc каждому элементу
+ * индивидуально (направление от курсора, сила — по расстоянию до него). */
+.hero-float {
+  translate: var(--tx, 0px) var(--ty, 0px);
+  scale: var(--sc, 1);
+  transition:
+    translate 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: translate, scale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift {
+    animation: none;
+  }
+  .hero-float {
+    translate: 0 0;
+    scale: 1;
+    transition: none;
+  }
+}
