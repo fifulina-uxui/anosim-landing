@@ -28,13 +28,13 @@ type Product = {
 const productColumns: Product[][] = [
   [
     {
-      icon: icProdActivation.replace(/fill=\"#0D1318\"/g, 'fill=\"currentColor\"'),
+      icon: icProdActivation.replace(/fill="#0D1318"/g, 'fill="currentColor"'),
       title: 'Activation',
       desc: 'Get a one-time SMS verification code.',
       href: 'https://anosim.net/activation',
     },
     {
-      icon: icProdEsim.replace(/fill=\"#0D1318\"/g, 'fill=\"currentColor\"'),
+      icon: icProdEsim.replace(/fill="#0D1318"/g, 'fill="currentColor"'),
       title: 'eSIM',
       desc: 'Mobile data without a physical SIM.',
       href: 'https://anosim.net/esim',
@@ -42,13 +42,13 @@ const productColumns: Product[][] = [
   ],
   [
     {
-      icon: icProdRentNumber.replace(/fill=\"#0D1318\"/g, 'fill=\"currentColor\"'),
+      icon: icProdRentNumber.replace(/fill="#0D1318"/g, 'fill="currentColor"'),
       title: 'Rent Number',
       desc: 'Receive SMS from multiple services.',
       href: 'https://anosim.net/rentnumber',
     },
     {
-      icon: icProdOnlineSms.replace(/fill=\"#0D1318\"/g, 'fill=\"currentColor\"'),
+      icon: icProdOnlineSms.replace(/fill="#0D1318"/g, 'fill="currentColor"'),
       title: 'Online SMS',
       desc: 'Receive SMS on free public numbers.',
       href: '/online-sms',
@@ -56,13 +56,13 @@ const productColumns: Product[][] = [
   ],
   [
     {
-      icon: icProdRentService.replace(/fill=\"#0D1318\"/g, 'fill=\"currentColor\"'),
+      icon: icProdRentService.replace(/fill="#0D1318"/g, 'fill="currentColor"'),
       title: 'Rent Service',
       desc: 'Receive multiple SMS for one service.',
       href: 'https://anosim.net/rentservice',
     },
     {
-      icon: icProdTempNumber.replace(/fill=\"#0D1318\"/g, 'fill=\"currentColor\"'),
+      icon: icProdTempNumber.replace(/fill="#0D1318"/g, 'fill="currentColor"'),
       title: 'Temp Number',
       desc: 'Explore temporary phone numbers.',
       href: 'https://anosim.net/temp-number',
@@ -70,7 +70,7 @@ const productColumns: Product[][] = [
   ],
   [
     {
-      icon: icProdMobileVoip.replace(/fill=\"#0D1318\"/g, 'fill=\"currentColor\"'),
+      icon: icProdMobileVoip.replace(/fill="#0D1318"/g, 'fill="currentColor"'),
       title: 'Rent Mobile VoIP',
       desc: 'Rent a number for incoming SMS and calls.',
       href: 'https://anosim.net/rentvos',

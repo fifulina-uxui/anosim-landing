@@ -95,7 +95,7 @@ function WordCascadeTitle() {
   ]
   let index = 0
   return (
-    <h1 className="text-4xl font-semibold leading-[1.12] text-text-main md:text-[64px] md:leading-[72px]">
+    <h1 className="text-[48px] font-semibold leading-[56px] tracking-normal text-text-main md:text-[72px] md:leading-[80px]">
       {lines.map((words, li) => (
         <span key={li} className="block">
           {words.map((word, wi) => {
@@ -175,7 +175,7 @@ export default function Hero() {
       >
         {/* PayPal — позиционируется относительно всей hero-карточки (как в Figma) */}
         <OrbitIcon icon={icPaypal} label="PayPal" style={{ left: '5.47%', top: 368 }} float={{ depth: 12 }} />
-        <div className="mx-auto flex max-w-[766px] flex-col items-center gap-6 px-4 text-center">
+        <div className="mx-auto flex w-full max-w-[310px] flex-col items-center gap-6 px-4 text-center md:max-w-[790px] md:px-0">
           <WordCascadeTitle />
           <p
             className="hv1-rise text-base leading-7 text-text-main md:text-xl md:leading-7"

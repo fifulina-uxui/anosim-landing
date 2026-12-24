@@ -41,18 +41,20 @@ function ServiceTabs() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActive(i)}
-              className={`relative z-10 flex h-10 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-left text-base font-medium leading-6 text-white transition-colors duration-[900ms] ease-[cubic-bezier(0.4,0,0.2,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
+              className={`relative z-10 flex h-10 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-left text-base font-medium leading-6 text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
                 isActive
                   ? 'bg-[#6B5CA5] shadow-[0_8px_24px_rgba(13,19,24,0.24),0_2px_8px_rgba(107,92,165,0.45)]'
                   : 'bg-white/20 backdrop-blur-sm hover:bg-white/30'
               }`}
+              style={{ transitionDuration: '900ms', transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)' }}
             >
               {/* Активный: белый круг с фиолетовой точкой; неактивный: белое кольцо 1px */}
               <span
                 aria-hidden="true"
-                className={`flex h-3 w-3 shrink-0 items-center justify-center rounded-full transition-colors duration-[900ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                className={`flex h-3 w-3 shrink-0 items-center justify-center rounded-full transition-colors ${
                   isActive ? 'bg-white' : 'border border-white'
                 }`}
+                style={{ transitionDuration: '900ms', transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)' }}
               >
                 {isActive && <span className="h-1 w-1 rounded-full bg-[#6B5CA5]" />}
               </span>
@@ -71,8 +73,8 @@ export default function HeroV2() {
       <div className="hv2-card rounded-[32px] bg-[#DAD6E8] md:rounded-[40px] lg:flex lg:min-h-[720px] lg:flex-col">
         <div className="flex flex-col items-center gap-10 p-6 pt-12 md:p-14 lg:flex-1 lg:flex-row lg:items-center lg:justify-start lg:gap-32 2xl:gap-52">
           {/* Copy */}
-          <div className="flex w-full max-w-[440px] flex-col items-center gap-6 text-center lg:items-start lg:text-left">
-            <h1 className="text-4xl font-semibold leading-[1.12] text-text-main md:text-[64px] md:leading-[72px]">
+          <div className="flex w-full max-w-[310px] flex-col items-center gap-6 text-center lg:max-w-[489px] lg:items-start lg:text-left">
+            <h1 className="text-[48px] font-semibold leading-[56px] tracking-normal text-text-main md:text-[72px] md:leading-[80px]">
               One platform. More ways to connect.
             </h1>
             <p className="text-base leading-7 text-text-main md:text-xl md:leading-7">

@@ -18,13 +18,12 @@ export function Reveal({
   className?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setVisible(true)
-      return
-    }
+    if (visible) return
     const el = ref.current
     if (!el) return
     const io = new IntersectionObserver(
@@ -38,7 +37,7 @@ export function Reveal({
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [])
+  }, [visible])
 
   return (
     <div
@@ -72,13 +71,12 @@ export function FadeUp({
   className?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setVisible(true)
-      return
-    }
+    if (visible) return
     const el = ref.current
     if (!el) return
     const io = new IntersectionObserver(
@@ -95,7 +93,7 @@ export function FadeUp({
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [])
+  }, [visible])
 
   return (
     <div

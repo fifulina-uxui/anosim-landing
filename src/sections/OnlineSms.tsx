@@ -114,7 +114,8 @@ function ScrollList({
   useEffect(() => {
     const el = listRef.current
     if (el) el.scrollTop = 0
-    update()
+    const raf = requestAnimationFrame(update)
+    return () => cancelAnimationFrame(raf)
   }, [update, itemsKey])
 
   return (
@@ -163,15 +164,25 @@ export default function OnlineSms({
   const [offset, setOffset] = useState(0)
 
   /* Выбор страны извне (клик по карточке в блоке Countries): сбрасываем поиск,
-   * выбираем страну по телефонному коду, показываем её номера. */
-  useEffect(() => {
-    if (!selectedCountryCode) return
+   * выбираем страну по телефонному коду, показываем её номера.
+   * Корректировка состояния при смене пропсов выполняется в рендере
+   * (рекомендованный React паттерн, без каскадного эффекта). */
+  const [appliedSelection, setAppliedSelection] = useState({
+    code: selectedCountryCode,
+    tick: selectionTick,
+  })
+  if (
+    selectedCountryCode &&
+    (appliedSelection.code !== selectedCountryCode || appliedSelection.tick !== selectionTick)
+  ) {
+    setAppliedSelection({ code: selectedCountryCode, tick: selectionTick })
     const match = countries.find((c) => c.code === selectedCountryCode)
-    if (!match) return
-    setQuery('')
-    setCountry(match.iso)
-    setNumber(null)
-  }, [selectedCountryCode, selectionTick])
+    if (match) {
+      setQuery('')
+      setCountry(match.iso)
+      setNumber(null)
+    }
+  }
 
   /* Подкручиваем внутренний список стран таблицы к выбранной строке
    * (прокручиваем только сам список, страницу при этом не дёргаем). */

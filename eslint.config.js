@@ -20,4 +20,12 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Шаблонные UI-примитивы (shadcn/ui) экспортируют рядом с компонентами
+    // хелперы стилей (buttonVariants и т.п.) — это их публичный API.
+    files: ['src/components/ui/**/*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

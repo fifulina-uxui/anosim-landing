@@ -62,9 +62,9 @@ export default function HeroSms() {
         className="hv2-card hv2-card-sms flex w-full flex-col items-center gap-6 rounded-[24px] bg-[#C7DDEE] p-6 lg:min-h-[720px] lg:flex-row lg:items-center lg:gap-32 lg:rounded-[40px] lg:p-14 2xl:gap-52"
       >
         {/* Текст */}
-        <div className="flex w-full flex-col items-center gap-6 text-center lg:w-[524px] lg:shrink-0 lg:items-start lg:text-left">
+        <div className="flex w-full max-w-[310px] flex-col items-center gap-6 text-center lg:w-[597px] lg:max-w-none lg:shrink-0 lg:items-start lg:text-left">
           <div className="flex flex-col gap-4 lg:gap-6">
-            <h1 className="text-[40px] font-semibold leading-12 text-text-main md:text-5xl md:leading-[56px] lg:text-[64px] lg:leading-[72px]">
+            <h1 className="text-[48px] font-semibold leading-[56px] tracking-normal text-text-main md:text-[72px] md:leading-[80px]">
               Receive SMS Online with Free Phone Numbers
             </h1>
             <p className="text-base leading-6 text-text-main lg:text-xl lg:leading-7">

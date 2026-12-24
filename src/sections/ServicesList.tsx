@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { dsButtonClass } from '@/components/ui/ds-button'
 import { SectionLabel, SectionHeading, Reveal, FadeUp } from './Shared'
 
@@ -83,39 +83,58 @@ const proximity = (d: number) => Math.exp(-((d / 255) ** 6))
 export default function ServicesList() {
   // Первый блок открыт по умолчанию (как на klarna.com)
   const [active, setActive] = useState<number | null>(0)
-  const [mouseY, setMouseY] = useState<number | null>(null)
   const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= 768)
-  // Тик для пересчёта близости при скролле (rAF-троттлинг)
-  const [, setScrollTick] = useState(0)
+  const [proximities, setProximities] = useState<number[]>(() => services.map(() => 0))
   const itemRefs = useRef<(HTMLDivElement | null)[]>([])
+  const mouseYRef = useRef<number | null>(null)
+  const rafRef = useRef(0)
 
-  useEffect(() => {
-    let raf = 0
-    const onScroll = () => {
-      setIsDesktop(window.innerWidth >= 768)
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => setScrollTick((t) => t + 1))
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
+  const measure = useCallback(() => {
+    setIsDesktop(window.innerWidth >= 768)
+    // Фокусная точка: курсор над списком, иначе линия скролл-фокуса
+    const focalY = mouseYRef.current ?? window.innerHeight * SCROLL_FOCAL
+    const next = services.map((_, i) => {
+      const el = itemRefs.current[i]
+      if (!el) return 0
+      const r = el.getBoundingClientRect()
+      const center = r.top + r.height / 2
+      return proximity(Math.abs(focalY - center))
+    })
+    setProximities((prev) =>
+      prev.length === next.length && next.every((v, i) => Math.abs(v - prev[i]) < 0.002)
+        ? prev
+        : next,
+    )
   }, [])
 
-  // Фокусная точка: курсор над списком, иначе линия скролл-фокуса
-  const focalY = mouseY ?? window.innerHeight * SCROLL_FOCAL
+  const scheduleMeasure = useCallback(() => {
+    cancelAnimationFrame(rafRef.current)
+    rafRef.current = requestAnimationFrame(measure)
+  }, [measure])
 
-  // Близость каждого пункта к фокусной точке (0..1)
-  const proximities = services.map((_, i) => {
-    const el = itemRefs.current[i]
-    if (!el) return 0
-    const r = el.getBoundingClientRect()
-    const center = r.top + r.height / 2
-    return proximity(Math.abs(focalY - center))
-  })
+  useEffect(() => {
+    scheduleMeasure()
+    window.addEventListener('scroll', scheduleMeasure, { passive: true })
+    window.addEventListener('resize', scheduleMeasure)
+    return () => {
+      cancelAnimationFrame(rafRef.current)
+      window.removeEventListener('scroll', scheduleMeasure)
+      window.removeEventListener('resize', scheduleMeasure)
+    }
+  }, [scheduleMeasure])
+
+  // Пока пункты анимируют высоту/отступы после переключения активного пункта,
+  // отслеживаем их центры в течение длительности перехода (~650 мс).
+  useEffect(() => {
+    const start = performance.now()
+    let raf = 0
+    const tick = (now: number) => {
+      measure()
+      if (now - start < 650) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [active, measure])
 
   return (
     <section id="services" className="mx-auto flex w-full max-w-[1080px] flex-col items-center gap-12 px-4">
@@ -131,8 +150,14 @@ export default function ServicesList() {
       <Reveal delay={150} className="w-full">
       <ul
         className="flex w-full flex-col items-center"
-        onMouseMove={(e) => setMouseY(e.clientY)}
-        onMouseLeave={() => setMouseY(null)}
+        onMouseMove={(e) => {
+          mouseYRef.current = e.clientY
+          scheduleMeasure()
+        }}
+        onMouseLeave={() => {
+          mouseYRef.current = null
+          scheduleMeasure()
+        }}
       >
         {services.map((s, i) => {
           const isActive = i === active
