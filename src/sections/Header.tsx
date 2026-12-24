@@ -164,7 +164,7 @@ export default function Header() {
             onMouseEnter={openProductsByHover}
             onFocus={() => setProductsOpen(true)}
             onClick={toggleProductsByClick}
-            className={`flex items-center gap-1 border-b py-1 text-sm font-medium leading-5 text-text-main transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 ${
+            className={`flex items-center gap-1 border-b py-1 text-base font-medium leading-6 text-text-main transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 ${
               productsOpen
                 ? 'border-brand-500'
                 : 'border-transparent hover:border-brand-500'
@@ -181,7 +181,7 @@ export default function Header() {
               key={item.label}
               href={item.href}
               onMouseEnter={() => setProductsOpen(false)}
-              className="flex items-center gap-1 border-b border-transparent py-1 text-sm font-medium leading-5 text-text-main transition-colors hover:border-brand-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+              className="flex items-center gap-1 border-b border-transparent py-1 text-base font-medium leading-6 text-text-main transition-colors hover:border-brand-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
             >
               {item.label}
             </a>
@@ -242,7 +242,7 @@ export default function Header() {
                         dangerouslySetInnerHTML={{ __html: product.icon }}
                       />
                       <span className="flex flex-col gap-1">
-                        <span className="text-sm font-medium leading-5 text-text-main transition-colors group-hover:text-brand-600">
+                        <span className="text-base font-medium leading-6 text-text-main transition-colors group-hover:text-brand-600">
                           {product.title}
                         </span>
                         <span className="text-sm font-normal leading-5 text-text-main">
