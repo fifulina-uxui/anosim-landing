@@ -28,9 +28,9 @@ function ServiceTabs() {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="absolute bottom-3 right-3 flex w-[202px] flex-col gap-2 rounded-lg border border-white/30 bg-white/30 p-3 backdrop-blur-sm md:bottom-7 md:right-7 md:p-4 lg:top-7"
+      className="absolute bottom-3 right-3 flex w-[202px] flex-col gap-2 rounded-lg border border-white/30 bg-white/30 p-3 backdrop-blur-sm md:bottom-7 md:right-7 md:p-4 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2"
     >
-      <div className="relative flex flex-col gap-2 lg:h-full lg:justify-between">
+      <div className="relative flex flex-col gap-2">
         {tabs.map((tab, i) => {
           const isActive = i === active
           return (
