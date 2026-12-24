@@ -5,7 +5,9 @@ import { inspectAttr } from 'kimi-plugin-inspect-react'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: './',
+  /* GitHub Pages живёт в подпапке /anosim-landing/ — base задаётся
+   * через env GITHUB_PAGES=true в workflow; локально остаётся '/'. */
+  base: process.env.GITHUB_PAGES === 'true' ? '/anosim-landing/' : '/',
   plugins: [inspectAttr(), react()],
   server: {
     port: 3000,
