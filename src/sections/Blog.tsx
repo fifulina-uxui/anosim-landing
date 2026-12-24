@@ -84,10 +84,10 @@ export default function Blog() {
         </ul>
         </div>
 
-        <div className="flex justify-center">
+        <div className="flex w-full justify-center md:w-auto">
           <a
             href="https://anosim.net/blog"
-            className="flex h-10 items-center rounded-full bg-button-enable-bg px-4 text-sm font-medium leading-5 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+            className="flex h-12 w-full items-center justify-center rounded-full bg-button-enable-bg px-4 text-sm font-medium leading-5 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:w-auto md:px-8 md:text-base md:leading-6"
           >
             Visit the blog
           </a>
