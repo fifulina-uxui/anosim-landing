@@ -277,49 +277,14 @@
 }
 
 /* ---------- Hero V2: появление как у Klarna ----------
- * Замерено на klarna.com: каждое слово заголовка стартует из
- * translate(-13px, 40px) + opacity 0 и приезжает на место за ~600мс,
- * каскад ~80мс на слово; медиа — лёгкий scale 1.04 → 1 с fade. */
+ * По записи экрана klarna.com: вся hero-карточка целиком (со всем
+ * содержимым) выезжает из scale ~0.7 + прозрачности до полного
+ * размера примерно за 0.6с, плавный ease-out. */
 
-@keyframes hv2-word {
+@keyframes hv2-card {
   from {
     opacity: 0;
-    transform: translate(-13px, 40px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-}
-
-.hv2-word {
-  display: inline-block;
-  opacity: 0;
-  animation: hv2-word 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  will-change: transform, opacity;
-}
-
-@keyframes hv2-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-}
-
-.hv2-rise {
-  opacity: 0;
-  animation: hv2-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  will-change: transform, opacity;
-}
-
-@keyframes hv2-photo {
-  from {
-    opacity: 0;
-    transform: scale(1.04);
+    transform: scale(0.7);
   }
   to {
     opacity: 1;
@@ -327,16 +292,14 @@
   }
 }
 
-.hv2-photo {
+.hv2-card {
   opacity: 0;
-  animation: hv2-photo 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hv2-card 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hv2-word,
-  .hv2-rise,
-  .hv2-photo {
+  .hv2-card {
     animation: none;
     opacity: 1;
     transform: none;

@@ -28,8 +28,7 @@ function ServiceTabs() {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="hv2-rise absolute bottom-3 right-3 flex w-[202px] flex-col gap-2 rounded-lg border border-white/30 bg-white/30 p-3 backdrop-blur-sm md:bottom-7 md:right-7 md:p-4 lg:top-7"
-      style={{ animationDelay: '950ms' }}
+      className="absolute bottom-3 right-3 flex w-[202px] flex-col gap-2 rounded-lg border border-white/30 bg-white/30 p-3 backdrop-blur-sm md:bottom-7 md:right-7 md:p-4 lg:top-7"
     >
       <div className="relative flex flex-col gap-2 lg:h-full lg:justify-between">
         {tabs.map((tab, i) => {
@@ -68,29 +67,20 @@ function ServiceTabs() {
 export default function HeroV2() {
   return (
     <section id="top" className="w-full px-4 md:px-20">
-      <div className="rounded-[32px] bg-[#DAD6E8] md:rounded-[40px] lg:flex lg:min-h-[720px] lg:flex-col">
+      <div className="hv2-card rounded-[32px] bg-[#DAD6E8] md:rounded-[40px] lg:flex lg:min-h-[720px] lg:flex-col">
         <div className="flex flex-col items-center gap-10 p-6 pt-12 md:p-14 lg:flex-1 lg:flex-row lg:items-center lg:justify-start lg:gap-32 2xl:gap-52">
-          {/* Copy: появление каскадом по словам, как в hero Klarna */}
+          {/* Copy */}
           <div className="flex w-full max-w-[440px] flex-col items-center gap-6 text-center lg:items-start lg:text-left">
             <h1 className="text-4xl font-semibold leading-[1.12] text-text-main md:text-[64px] md:leading-[72px]">
-              {'One platform. More ways to connect.'.split(' ').map((word, i) => (
-                <span key={i} className="hv2-word" style={{ animationDelay: `${i * 80}ms` }}>
-                  {word}
-                  {i < 5 ? '\u00A0' : ''}
-                </span>
-              ))}
+              One platform. More ways to connect.
             </h1>
-            <p
-              className="hv2-rise text-base leading-7 text-text-main md:text-xl md:leading-7"
-              style={{ animationDelay: '550ms' }}
-            >
+            <p className="text-base leading-7 text-text-main md:text-xl md:leading-7">
               Receive a verification code, rent a number or find an eSIM plan with Anosim. Explore
               your options and choose the service that fits your needs.
             </p>
             <a
               href="#services"
-              className="hv2-rise mt-0 flex h-12 w-full items-center justify-center rounded-full bg-button-enable-bg px-8 text-base font-medium leading-6 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:mt-4 lg:w-auto"
-              style={{ animationDelay: '700ms' }}
+              className="mt-0 flex h-12 w-full items-center justify-center rounded-full bg-button-enable-bg px-8 text-base font-medium leading-6 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:mt-4 lg:w-auto"
             >
               Explore services
             </a>
@@ -102,8 +92,7 @@ export default function HeroV2() {
             <img
               src={heroPhoto}
               alt="Девушка смотрит в смартфон за столиком кафе"
-              className="hv2-photo aspect-[600/608] w-full rounded-3xl object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
-              style={{ animationDelay: '250ms' }}
+              className="aspect-[600/608] w-full rounded-3xl object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
             />
             <ServiceTabs />
           </div>
