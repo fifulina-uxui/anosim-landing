@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react'
+import { Link } from 'react-router'
 import { dsButtonClass } from '@/components/ui/ds-button'
 import {
   DropdownMenu,
@@ -50,7 +51,7 @@ const productColumns: Product[][] = [
       icon: icProdOnlineSms.replace(/fill=\"#0D1318\"/g, 'fill=\"currentColor\"'),
       title: 'Online SMS',
       desc: 'Receive SMS on free public numbers.',
-      href: 'https://anosim.net/online-sms',
+      href: '/online-sms',
     },
   ],
   [
@@ -230,27 +231,41 @@ export default function Header() {
           <div className="grid grid-cols-4 gap-6">
             {productColumns.map((column, i) => (
               <div key={i} className="flex flex-col gap-6">
-                {column.map((product) => (
-                  <a
-                    key={product.title}
-                    href={product.href}
-                    className="group flex items-start gap-3 rounded-[8px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="h-6 w-6 shrink-0 text-text-main transition-colors duration-200 group-hover:text-brand-600 [&_svg]:h-6 [&_svg]:w-6"
-                      dangerouslySetInnerHTML={{ __html: product.icon }}
-                    />
-                    <span className="flex flex-col gap-1">
-                      <span className="text-sm font-medium leading-5 text-text-main transition-colors group-hover:text-brand-600">
-                        {product.title}
+                {column.map((product) => {
+                  const cls =
+                    'group flex items-start gap-3 rounded-[8px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500'
+                  const body = (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="h-6 w-6 shrink-0 text-text-main transition-colors duration-200 group-hover:text-brand-600 [&_svg]:h-6 [&_svg]:w-6"
+                        dangerouslySetInnerHTML={{ __html: product.icon }}
+                      />
+                      <span className="flex flex-col gap-1">
+                        <span className="text-sm font-medium leading-5 text-text-main transition-colors group-hover:text-brand-600">
+                          {product.title}
+                        </span>
+                        <span className="text-sm font-normal leading-5 text-text-main">
+                          {product.desc}
+                        </span>
                       </span>
-                      <span className="text-sm font-normal leading-5 text-text-main">
-                        {product.desc}
-                      </span>
-                    </span>
-                  </a>
-                ))}
+                    </>
+                  )
+                  return product.href.startsWith('/') ? (
+                    <Link
+                      key={product.title}
+                      to={product.href}
+                      onClick={() => setProductsOpen(false)}
+                      className={cls}
+                    >
+                      {body}
+                    </Link>
+                  ) : (
+                    <a key={product.title} href={product.href} className={cls}>
+                      {body}
+                    </a>
+                  )
+                })}
               </div>
             ))}
           </div>

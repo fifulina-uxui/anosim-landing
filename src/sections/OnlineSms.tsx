@@ -137,12 +137,56 @@ function ScrollList({
   )
 }
 
-export default function OnlineSms() {
+export default function OnlineSms({
+  label = 'ONLINE SMS',
+  title = 'Receive SMS Online',
+  description = 'Free Public Numbers on Real SIM Cards',
+  freePageHeading = false,
+  selectedCountryCode = null,
+  selectionTick = 0,
+}: {
+  label?: string
+  title?: string
+  description?: string
+  /** Вариант заголовка для страницы Online SMS (адаптив 32/40 на мобильном по Figma) */
+  freePageHeading?: boolean
+  /** Внешний выбор страны по коду (+1, +44 …) — например, клик по карточке страны */
+  selectedCountryCode?: string | null
+  /** Счётчик кликов, чтобы повторный клик по той же стране снова срабатывал */
+  selectionTick?: number
+} = {}) {
+  const sectionRef = useRef<HTMLElement>(null)
   const [query, setQuery] = useState('')
   const [country, setCountry] = useState<string | null>(null)
   const [number, setNumber] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
   const [offset, setOffset] = useState(0)
+
+  /* Выбор страны извне (клик по карточке в блоке Countries): сбрасываем поиск,
+   * выбираем страну по телефонному коду, показываем её номера. */
+  useEffect(() => {
+    if (!selectedCountryCode) return
+    const match = countries.find((c) => c.code === selectedCountryCode)
+    if (!match) return
+    setQuery('')
+    setCountry(match.iso)
+    setNumber(null)
+  }, [selectedCountryCode, selectionTick])
+
+  /* Подкручиваем внутренний список стран таблицы к выбранной строке
+   * (прокручиваем только сам список, страницу при этом не дёргаем). */
+  useEffect(() => {
+    if (!country) return
+    const root = sectionRef.current
+    const ul = root?.querySelector('ul[aria-label="Страны"]') as HTMLUListElement | null
+    const btn = ul?.querySelector('button[aria-selected="true"]') as HTMLElement | null
+    if (!ul || !btn) return
+    const ulRect = ul.getBoundingClientRect()
+    const bRect = btn.getBoundingClientRect()
+    if (bRect.top < ulRect.top || bRect.bottom > ulRect.bottom) {
+      ul.scrollTop += bRect.top - ulRect.top - (ul.clientHeight - bRect.height) / 2
+    }
+  }, [country, query])
 
   const filtered = useMemo(
     () => countries.filter((c) => c.name.toLowerCase().includes(query.toLowerCase())),
@@ -171,11 +215,26 @@ export default function OnlineSms() {
   }
 
   return (
-    <section id="online-sms" className="mx-auto flex w-full max-w-[1080px] flex-col items-center gap-12 px-4">
+    <section ref={sectionRef} id="online-sms" className="mx-auto flex w-full max-w-[1080px] flex-col items-center gap-12 px-4">
       {/* Заголовок блока: лёгкое проявление по позиции и прозрачности */}
-      <FadeUp className="flex flex-col items-center gap-2">
-        <SectionLabel>ONLINE SMS</SectionLabel>
-        <SectionHeading title="Receive SMS Online" description="Free Public Numbers on Real SIM Cards" />
+      <FadeUp className="flex flex-col items-center gap-2 text-center">
+        {freePageHeading ? (
+          <>
+            <span className="relative inline-block text-base leading-6 text-text-secondary lg:text-xl lg:leading-7">
+              <span className="relative z-10">{label}</span>
+              <span className="absolute left-0 right-0 top-[14px] h-2 bg-brand-base-line lg:top-[18px]" aria-hidden="true" />
+            </span>
+            <div className="flex flex-col items-center gap-2">
+              <h2 className="text-[32px] font-semibold leading-10 text-text-main lg:text-5xl lg:leading-[56px]">{title}</h2>
+              {description && <p className="max-w-[600px] text-base leading-6 text-text-main lg:text-xl lg:leading-7">{description}</p>}
+            </div>
+          </>
+        ) : (
+          <>
+            <SectionLabel>{label}</SectionLabel>
+            <SectionHeading title={title} description={description} />
+          </>
+        )}
       </FadeUp>
 
       {/* Таблица появляется чуть позже заголовка: подъём снизу + прозрачность */}

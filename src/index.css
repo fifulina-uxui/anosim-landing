@@ -392,6 +392,17 @@
   }
 }
 
+/* Вариант маски для Hero Online SMS: радиус 24px на мобильном, 40px на lg+ */
+.hv2-card-sms {
+  --hv2-radius: 24px;
+}
+
+@media (min-width: 1024px) {
+  .hv2-card-sms {
+    --hv2-radius: 40px;
+  }
+}
+
 @keyframes hv2-inner-zoom {
   from {
     transform: scale(1.14);
