@@ -106,13 +106,14 @@ export default function Advantages() {
   const trackRef = useRef<HTMLDivElement>(null)
   const stickyRef = useRef<HTMLDivElement>(null)
 
-  /* Центрируем закреплённую группу (заголовок + фото + пункты) по высоте
-   * вьюпорта: top = max(24, (vh - высота) / 2). */
-  const [stickyTop, setStickyTop] = useState(104)
+  /* Центрируем закреплённую группу (фото + пункты) по высоте вьюпорта:
+   * top = max(16, (vh - высота) / 2). Заголовок блока не залипает — он
+   * прокручивается вверх и освобождает место для всех пунктов списка. */
+  const [stickyTop, setStickyTop] = useState(32)
   useEffect(() => {
     const update = () => {
       const h = stickyRef.current?.offsetHeight ?? 0
-      if (h > 0) setStickyTop(Math.max(96, Math.round((window.innerHeight - h) / 2)))
+      if (h > 0) setStickyTop(Math.max(16, Math.round((window.innerHeight - h) / 2)))
     }
     update()
     window.addEventListener('resize', update)
@@ -181,23 +182,22 @@ export default function Advantages() {
 
   return (
     <section id="advantages" className="mx-auto flex w-full max-w-[1080px] flex-col items-center gap-12 px-4">
+      {/* Заголовок блока вне sticky — прокручивается вверх вместе со страницей */}
+      <FadeUp className="flex flex-col items-center gap-2">
+        <SectionLabel>ADVANTAGES</SectionLabel>
+        <SectionHeading
+          title="Why Choose Anosim?"
+          description="From a single SMS code to a rental or an eSIM plan, find your next service here."
+        />
+      </FadeUp>
+
       <div ref={trackRef} className="w-full lg:h-[320vh]">
-      {/* Заголовок внутри sticky — как у Klarna: заголовок, фото и пункты
-          закреплены вместе и остаются на месте всю scrub-анимацию. */}
+      {/* Залипает только ряд «фото + пункты» — все пункты видны в вьюпорте */}
       <div
         ref={stickyRef}
         style={{ top: stickyTop }}
-        className="flex w-full flex-col items-center gap-12 lg:sticky"
+        className="flex w-full flex-col items-center lg:sticky"
       >
-        {/* Заголовок блока: лёгкое проявление по позиции и прозрачности */}
-        <FadeUp className="flex flex-col items-center gap-2">
-          <SectionLabel>ADVANTAGES</SectionLabel>
-          <SectionHeading
-            title="Why Choose Anosim?"
-            description="From a single SMS code to a rental or an eSIM plan, find your next service here."
-          />
-        </FadeUp>
-
       <div className="flex w-full flex-col items-center gap-14 lg:flex-row">
         <div className="flex w-full items-center justify-center gap-8 lg:w-[475px] lg:shrink-0">
           <div className="hidden flex-col gap-2 sm:flex" aria-hidden="true">
