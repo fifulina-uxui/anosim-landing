@@ -169,7 +169,7 @@ export default function Hero() {
         ref={cardRef}
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
-        className="relative overflow-hidden rounded-[40px] pt-14"
+        className="hv1-card relative overflow-hidden rounded-[40px] pt-14"
         style={{ background: 'linear-gradient(180deg, #D1E9F5 0%, #B39ADB 100%)' }}
       >
         {/* PayPal — позиционируется относительно всей hero-карточки (как в Figma) */}
