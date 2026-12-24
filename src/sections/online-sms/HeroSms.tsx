@@ -59,7 +59,7 @@ export default function HeroSms() {
         ref={cardRef}
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
-        className="hv2-card hv2-card-sms flex w-full flex-col items-center gap-6 rounded-[24px] bg-[#C7DDEE] p-6 lg:min-h-[720px] lg:flex-row lg:items-center lg:gap-32 lg:rounded-[40px] lg:p-14 2xl:gap-52"
+        className="hv2-card hv2-card-sms flex w-full flex-col items-center gap-6 rounded-[24px] bg-[#C7DDEE] p-6 lg:min-h-[720px] lg:flex-row lg:items-center lg:gap-20 lg:rounded-[40px] lg:p-14"
       >
         {/* Текст */}
         <div className="flex w-full max-w-[310px] flex-col items-center gap-6 text-center lg:w-[597px] lg:max-w-none lg:shrink-0 lg:items-start lg:text-left">

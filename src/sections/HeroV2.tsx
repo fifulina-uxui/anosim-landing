@@ -71,7 +71,7 @@ export default function HeroV2() {
   return (
     <section id="top" className="w-full px-4 md:px-20">
       <div className="hv2-card rounded-[32px] bg-[#DAD6E8] md:rounded-[40px] lg:flex lg:min-h-[720px] lg:flex-col">
-        <div className="flex flex-col items-center gap-10 p-6 pt-12 md:p-14 lg:flex-1 lg:flex-row lg:items-center lg:justify-start lg:gap-32 2xl:gap-52">
+        <div className="flex flex-col items-center gap-10 p-6 pt-12 md:p-14 lg:flex-1 lg:flex-row lg:items-center lg:justify-start lg:gap-20">
           {/* Copy */}
           <div className="flex w-full max-w-[310px] flex-col items-center gap-6 text-center lg:max-w-[489px] lg:items-start lg:text-left">
             <h1 className="text-[48px] font-semibold leading-[56px] tracking-normal text-text-main md:text-[72px] md:leading-[80px]">

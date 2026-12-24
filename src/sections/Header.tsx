@@ -155,8 +155,7 @@ export default function Header() {
         <img src={logo} alt="Anosim" className="h-[30px] w-[166px]" />
       </a>
 
-      <div className="flex items-center gap-6 md:gap-20">
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Основная навигация">
+      <nav className="hidden items-center gap-8 lg:flex" aria-label="Основная навигация">
           <button
             type="button"
             aria-expanded={productsOpen}
@@ -172,7 +171,7 @@ export default function Header() {
           >
             Products
             <ChevronDown
-              className={`h-4 w-4 transition-transform duration-200 ${productsOpen ? 'rotate-180' : ''}`}
+              className={`h-5 w-5 shrink-0 transition-transform duration-200 ${productsOpen ? 'rotate-180' : ''}`}
               aria-hidden="true"
             />
           </button>
@@ -186,40 +185,35 @@ export default function Header() {
               {item.label}
             </a>
           ))}
-        </nav>
+      </nav>
 
-        <div className="flex items-center gap-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger className={dsButtonClass('md', 'group gap-1', 'outline')}>
-              <img src={flagUs} alt="" className="h-4 w-4" aria-hidden="true" />
-              {lang}
-              <ChevronDown
-                className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180"
-                aria-hidden="true"
-              />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {languages.map((l) => (
-                <DropdownMenuItem key={l} onSelect={() => setLang(l)} className="cursor-pointer">
-                  {l}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+      <div className="flex items-center gap-2">
+        <DropdownMenu>
+          <DropdownMenuTrigger className={dsButtonClass('md', 'gap-1', 'outline')}>
+            <img src={flagUs} alt="" className="h-4 w-4" aria-hidden="true" />
+            {lang}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {languages.map((l) => (
+              <DropdownMenuItem key={l} onSelect={() => setLang(l)} className="cursor-pointer">
+                {l}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
 
-          <a
-            href="https://anosim.net/register"
-            className={dsButtonClass('md')}
-          >
-            Register
-          </a>
-          <a
-            href="https://anosim.net/login"
-            className={dsButtonClass('md', 'hidden sm:flex')}
-          >
-            Login
-          </a>
-        </div>
+        <a
+          href="https://anosim.net/register"
+          className={dsButtonClass('md')}
+        >
+          Register
+        </a>
+        <a
+          href="https://anosim.net/login"
+          className={dsButtonClass('md', 'hidden sm:flex')}
+        >
+          Login
+        </a>
       </div>
 
       {/* Products dropdown · Full width — по компоненту из Figma */}
