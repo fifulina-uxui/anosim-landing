@@ -276,6 +276,61 @@
   }
 }
 
+/* ---------- Hero V1: каскадное появление текста ----------
+ * Слова заголовка плавно выезжают из-под маски снизу вверх по очереди,
+ * затем с небольшой задержкой проявляются описание и кнопка. Без bounce. */
+
+@keyframes hv1-word-up {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hv1-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.hv1-word {
+  display: inline-block;
+  opacity: 0;
+  animation: hv1-word-up 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes hv1-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hv1-rise {
+  opacity: 0;
+  animation: hv1-fade-up 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv1-word,
+  .hv1-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- Hero V2: раскрытие маской как у Klarna ----------
  * По покадровому разбору записи klarna.com: окно карточки раскрывается
  * через clip-path: inset(...) от центра (~30% отступов -> 0), при этом

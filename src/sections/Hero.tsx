@@ -88,10 +88,30 @@ function OrbitIcon({
 }
 
 function WordCascadeTitle() {
+  const lines = [
+    ['One', 'platform.'],
+    ['More', 'ways', 'to', 'connect.'],
+  ]
+  let index = 0
   return (
     <h1 className="text-4xl font-semibold leading-[1.12] text-text-main md:text-[64px] md:leading-[72px]">
-      <span className="block">One platform.</span>
-      <span className="block">More ways to connect.</span>
+      {lines.map((words, li) => (
+        <span key={li} className="block">
+          {words.map((word, wi) => {
+            const i = index++
+            return (
+              <span key={word}>
+                <span className="hv1-word-mask">
+                  <span className="hv1-word" style={{ animationDelay: `${i * 70}ms` }}>
+                    {word}
+                  </span>
+                </span>
+                {wi < words.length - 1 ? ' ' : ''}
+              </span>
+            )
+          })}
+        </span>
+      ))}
     </h1>
   )
 }
@@ -156,7 +176,10 @@ export default function Hero() {
         <OrbitIcon icon={icPaypal} label="PayPal" style={{ left: '5.47%', top: 368 }} float={{ depth: 12 }} />
         <div className="mx-auto flex max-w-[766px] flex-col items-center gap-6 px-4 text-center">
           <WordCascadeTitle />
-          <p className="text-base leading-7 text-text-main md:text-xl md:leading-7">
+          <p
+            className="hv1-rise text-base leading-7 text-text-main md:text-xl md:leading-7"
+            style={{ animationDelay: '520ms' }}
+          >
             Receive a verification code, rent a number or find an eSIM plan with Anosim. Explore
             your options and choose the service that fits your needs.
           </p>
@@ -164,8 +187,9 @@ export default function Hero() {
 
         <div className="mt-10 flex justify-center">
           <a
+            style={{ animationDelay: '680ms' }}
             href="#services"
-            className="flex h-12 items-center gap-1 rounded-full bg-button-enable-bg px-8 text-base font-medium leading-6 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+            className="hv1-rise flex h-12 items-center gap-1 rounded-full bg-button-enable-bg px-8 text-base font-medium leading-6 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
           >
             Explore services
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
