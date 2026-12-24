@@ -225,11 +225,11 @@ export default function Header() {
       {productsOpen && (
         <div
           id="products-dropdown"
-          className="products-dropdown absolute inset-x-0 top-full hidden bg-global-bg px-4 py-6 shadow-[0_8px_12px_-8px_rgba(10,20,28,0.06)] md:px-20 lg:block"
+          className="products-dropdown absolute inset-x-0 top-full hidden bg-global-bg px-4 py-6 shadow-[0_8px_12px_0_rgba(10,20,28,0.06)] md:px-20 lg:block"
         >
           <div className="grid grid-cols-4 gap-6">
             {productColumns.map((column, i) => (
-              <div key={i} className="flex h-52 flex-col gap-4">
+              <div key={i} className="flex flex-col gap-6">
                 {column.map((product) => (
                   <a
                     key={product.title}
