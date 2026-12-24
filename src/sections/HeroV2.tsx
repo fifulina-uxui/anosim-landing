@@ -92,7 +92,7 @@ export default function HeroV2() {
             <img
               src={heroPhoto}
               alt="Девушка смотрит в смартфон за столиком кафе"
-              className="aspect-[600/608] w-full rounded-3xl object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+              className="hv2-photo aspect-[600/608] w-full rounded-3xl object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
             />
             <ServiceTabs />
           </div>

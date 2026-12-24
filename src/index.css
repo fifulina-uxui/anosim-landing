@@ -276,32 +276,60 @@
   }
 }
 
-/* ---------- Hero V2: появление как у Klarna ----------
- * По записи экрана klarna.com: вся hero-карточка целиком (со всем
- * содержимым) выезжает из scale ~0.7 + прозрачности до полного
- * размера примерно за 0.6с, плавный ease-out. */
+/* ---------- Hero V2: раскрытие маской как у Klarna ----------
+ * По покадровому разбору записи klarna.com: окно карточки раскрывается
+ * через clip-path: inset(...) от центра (~30% отступов -> 0), при этом
+ * контент внутри остаётся на своих местах и НЕ масштабируется вместе
+ * с окном. Фото внутри дополнительно плавно отзумливается (1.14 -> 1),
+ * общая прозрачность проявляется в начале анимации. */
 
-@keyframes hv2-card {
-  from {
+@keyframes hv2-mask {
+  0% {
     opacity: 0;
-    transform: scale(0.7);
+    clip-path: inset(30% 30% 30% 30% round var(--hv2-radius, 32px));
   }
-  to {
+  25% {
+    opacity: 0.7;
+  }
+  100% {
     opacity: 1;
-    transform: scale(1);
+    clip-path: inset(0% 0% 0% 0% round var(--hv2-radius, 32px));
   }
 }
 
 .hv2-card {
+  --hv2-radius: 32px;
   opacity: 0;
-  animation: hv2-card 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  will-change: transform, opacity;
+  animation: hv2-mask 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: clip-path, opacity;
+}
+
+@media (min-width: 768px) {
+  .hv2-card {
+    --hv2-radius: 40px;
+  }
+}
+
+@keyframes hv2-inner-zoom {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hv2-photo {
+  animation: hv2-inner-zoom 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hv2-card {
+  .hv2-card,
+  .hv2-photo {
     animation: none;
     opacity: 1;
+    clip-path: none;
     transform: none;
   }
 }
