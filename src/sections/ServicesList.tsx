@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { dsButtonClass } from '@/components/ui/ds-button'
 import { SectionLabel, SectionHeading, Reveal, FadeUp } from './Shared'
 
 interface Service {
@@ -201,7 +202,7 @@ export default function ServicesList() {
                       <a
                         href={s.href}
                         tabIndex={isActive ? 0 : -1}
-                        className="mt-2 flex h-10 items-center rounded-full bg-button-enable-bg px-4 text-sm font-medium leading-5 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                        className={dsButtonClass('md', 'mt-2 justify-center md:h-12 md:px-8 md:text-base md:leading-6')}
                       >
                         {s.cta}
                       </a>
