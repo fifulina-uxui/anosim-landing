@@ -105,19 +105,33 @@ export default function Advantages() {
   const posRef = useRef(0)
   const trackRef = useRef<HTMLDivElement>(null)
   const stickyRef = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLDivElement>(null)
 
-  /* Центрируем закреплённую группу (фото + пункты) по высоте вьюпорта:
-   * top = max(16, (vh - высота) / 2). Заголовок блока не залипает — он
-   * прокручивается вверх и освобождает место для всех пунктов списка. */
-  const [stickyTop, setStickyTop] = useState(32)
+  /* Заголовок остаётся вместе с закреплённой группой (не отъезжает).
+   * На экранах поменьше фото слегка уменьшается по высоте, чтобы заголовок,
+   * фото и все пункты списка помещались во вьюпорт без обрезки снизу.
+   * При этом при скролле вниз пункты переключаются как прежде. */
+  const [stickyTop, setStickyTop] = useState(24)
+  const [photoH, setPhotoH] = useState(544)
   useEffect(() => {
-    const update = () => {
+    const updatePhoto = () => {
+      const vh = window.innerHeight
+      const hh = headerRef.current?.offsetHeight ?? 124
+      setPhotoH(Math.max(360, Math.min(544, vh - hh - 120)))
+    }
+    const updateTop = () => {
       const h = stickyRef.current?.offsetHeight ?? 0
       if (h > 0) setStickyTop(Math.max(16, Math.round((window.innerHeight - h) / 2)))
     }
-    update()
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
+    updatePhoto()
+    updateTop()
+    window.addEventListener('resize', updatePhoto)
+    const ro = new ResizeObserver(updateTop)
+    if (stickyRef.current) ro.observe(stickyRef.current)
+    return () => {
+      window.removeEventListener('resize', updatePhoto)
+      ro.disconnect()
+    }
   }, [])
 
   const active = Math.min(N - 1, Math.max(0, Math.round(pos)))
@@ -182,22 +196,23 @@ export default function Advantages() {
 
   return (
     <section id="advantages" className="mx-auto flex w-full max-w-[1080px] flex-col items-center gap-12 px-4">
-      {/* Заголовок блока вне sticky — прокручивается вверх вместе со страницей */}
-      <FadeUp className="flex flex-col items-center gap-2">
-        <SectionLabel>ADVANTAGES</SectionLabel>
-        <SectionHeading
-          title="Why Choose Anosim?"
-          description="From a single SMS code to a rental or an eSIM plan, find your next service here."
-        />
-      </FadeUp>
-
       <div ref={trackRef} className="w-full lg:h-[320vh]">
-      {/* Залипает только ряд «фото + пункты» — все пункты видны в вьюпорте */}
+      {/* Заголовок, фото и список закреплены вместе; фото адаптируется по высоте окна */}
       <div
         ref={stickyRef}
-        style={{ top: stickyTop }}
-        className="flex w-full flex-col items-center lg:sticky"
+        style={{ top: stickyTop, '--photo-h': `${photoH}px` } as React.CSSProperties}
+        className="flex w-full flex-col items-center gap-12 lg:sticky"
       >
+      <div ref={headerRef} className="flex flex-col items-center">
+        <FadeUp className="flex flex-col items-center gap-2">
+          <SectionLabel>ADVANTAGES</SectionLabel>
+          <SectionHeading
+            title="Why Choose Anosim?"
+            description="From a single SMS code to a rental or an eSIM plan, find your next service here."
+          />
+        </FadeUp>
+      </div>
+
       <div className="flex w-full flex-col items-center gap-14 lg:flex-row">
         <div className="flex w-full items-center justify-center gap-8 lg:w-[475px] lg:shrink-0">
           <div className="hidden flex-col gap-2 sm:flex" aria-hidden="true">
@@ -209,7 +224,7 @@ export default function Advantages() {
               ),
             )}
           </div>
-          <div className="relative aspect-[435/544] w-full max-w-[435px] overflow-hidden rounded-3xl">
+          <div className="relative aspect-[435/544] w-full max-w-[435px] overflow-hidden rounded-3xl lg:h-[var(--photo-h)] lg:w-auto lg:max-w-none">
             {items.map((item, i) => (
               <img
                 key={item.title}
