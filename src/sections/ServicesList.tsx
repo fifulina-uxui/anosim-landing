@@ -66,8 +66,12 @@ const services: Service[] = [
  */
 const D = '620ms'
 const E = 'var(--ease-klarna)'
-const SCALE_OFF = 2 / 3
-const TITLE_H_ON = 40
+/* По макету: базовый кегль 32/40; на десктопе активный пункт — H2 (48/56),
+ * что достигается scale 1.5 от 32px (32 × 1.5 = 48). На мобильном все 32/40. */
+const SCALE_OFF = 1
+const SCALE_ACTIVE_DESKTOP = 1.5
+const TITLE_H_OFF = 40
+const TITLE_H_ON = 56
 const PAD_OFF = 12
 const PAD_ON = 24
 // Линия фокуса при скролле — доля высоты вьюпорта (замерено на klarna.com ~0.33–0.4)
@@ -80,6 +84,7 @@ export default function ServicesList() {
   // Первый блок открыт по умолчанию (как на klarna.com)
   const [active, setActive] = useState<number | null>(0)
   const [mouseY, setMouseY] = useState<number | null>(null)
+  const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= 768)
   // Тик для пересчёта близости при скролле (rAF-троттлинг)
   const [, setScrollTick] = useState(0)
   const itemRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -87,6 +92,7 @@ export default function ServicesList() {
   useEffect(() => {
     let raf = 0
     const onScroll = () => {
+      setIsDesktop(window.innerWidth >= 768)
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => setScrollTick((t) => t + 1))
     }
@@ -132,7 +138,8 @@ export default function ServicesList() {
           const isActive = i === active
           // Активный пункт всегда в полном размере; закрытые — по близости к курсору
           const p = isActive ? 1 : proximities[i]
-          const scale = SCALE_OFF + (1 - SCALE_OFF) * p
+          const scale = isDesktop ? SCALE_OFF + (SCALE_ACTIVE_DESKTOP - SCALE_OFF) * p : 1
+          const titleH = isDesktop ? TITLE_H_OFF + (TITLE_H_ON - TITLE_H_OFF) * p : TITLE_H_OFF
           const pad = PAD_OFF + (PAD_ON - PAD_OFF) * p
           return (
             <li key={s.name} className="flex w-full flex-col items-center">
@@ -162,14 +169,14 @@ export default function ServicesList() {
                 <div
                   className="max-w-full"
                   style={{
-                    height: TITLE_H_ON * scale,
+                    height: titleH,
                     transition: `height ${D} ${E}`,
                   }}
                 >
                   <div
                     style={{
                       transform: `scale(${scale})`,
-                      transformOrigin: 'top center',
+                      transformOrigin: 'center center',
                       transition: `transform ${D} ${E}`,
                     }}
                   >
