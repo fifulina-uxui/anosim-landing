@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react'
+import { dsButtonClass } from '@/components/ui/ds-button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -188,7 +189,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <DropdownMenu>
-            <DropdownMenuTrigger className="group flex h-10 items-center gap-1 rounded-full border border-brand-600 px-4 text-sm font-medium leading-5 text-brand-600 transition-colors hover:bg-button-enable-bg-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+            <DropdownMenuTrigger className={dsButtonClass('md', 'group gap-1', 'outline')}>
               <img src={flagUs} alt="" className="h-4 w-4" aria-hidden="true" />
               {lang}
               <ChevronDown
@@ -207,13 +208,13 @@ export default function Header() {
 
           <a
             href="https://anosim.net/register"
-            className="flex h-10 items-center rounded-full bg-button-enable-bg px-4 text-sm font-medium leading-5 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+            className={dsButtonClass('md')}
           >
             Register
           </a>
           <a
             href="https://anosim.net/login"
-            className="hidden h-10 items-center rounded-full bg-button-enable-bg px-4 text-sm font-medium leading-5 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:flex"
+            className={dsButtonClass('md', 'hidden sm:flex')}
           >
             Login
           </a>

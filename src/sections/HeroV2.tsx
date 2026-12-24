@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { dsButtonClass } from '@/components/ui/ds-button'
 import heroPhoto from '@/assets/hero-v2.jpg'
 
 /* Hero V2 по макету «Main HeroV2» (Figma 4227:9558):
@@ -80,7 +81,7 @@ export default function HeroV2() {
             </p>
             <a
               href="#services"
-              className="mt-0 flex h-12 w-full items-center justify-center rounded-full bg-button-enable-bg px-8 text-base font-medium leading-6 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:mt-4 lg:w-auto"
+              className={dsButtonClass('lg', 'mt-0 w-full justify-center md:mt-4 lg:w-auto')}
             >
               Explore services
             </a>

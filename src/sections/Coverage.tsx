@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { dsButtonClass } from '@/components/ui/ds-button'
 import { SectionLabel, SectionHeading, FadeUp } from './Shared'
 import flagUs from '@/assets/flag-us.svg'
 import svcWhatsapp from '@/assets/svc-whatsapp.svg'
@@ -190,7 +191,7 @@ export default function Coverage() {
         <div className="w-full md:w-auto">
         <a
           href={tab === 'services' ? 'https://anosim.net/services' : 'https://anosim.net/online-sms'}
-          className="flex h-10 w-full items-center justify-center rounded-full bg-button-enable-bg px-4 text-sm font-medium leading-5 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:h-12 md:w-auto md:px-8 md:text-base md:leading-6"
+          className={dsButtonClass('md', 'w-full justify-center md:h-12 md:w-auto md:px-8 md:text-base md:leading-6')}
         >
           {tab === 'services' ? 'See all services' : 'See all countries'}
         </a>

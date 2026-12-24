@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
+import { dsButtonClass } from '@/components/ui/ds-button'
 import icFacebook from '@/assets/ic-facebook.svg'
 import icInstagram from '@/assets/ic-instagram.svg'
 import icTelegram from '@/assets/ic-telegram.svg'
@@ -189,7 +190,7 @@ export default function Hero() {
           <a
             style={{ animationDelay: '680ms' }}
             href="#services"
-            className="hv1-rise flex h-12 items-center gap-1 rounded-full bg-button-enable-bg px-8 text-base font-medium leading-6 text-white transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+            className={dsButtonClass('lg', 'hv1-rise gap-1')}
           >
             Explore services
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
